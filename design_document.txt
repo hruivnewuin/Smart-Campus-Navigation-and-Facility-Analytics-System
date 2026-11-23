@@ -31,3 +31,9 @@ In the case a tree is empty, the menu goes on and creates a root without asking 
 
 GRAPH SECTION
 adjacency list choice and BFS(to be documented)
+
+TREE DESIGN
+
+The postorder uses the same stack as preorder. Postorder uses a stack to record each parent node before its children. Then it reverses the final list, the reverse flips the order so every child appears before its parent. At the same time, it keeps the sibling departments in the same order they were added.
+The level order uses queue and starts with the root. Everytime a node is taken out the queue, the children are added to the back of the order. Then it visits the tree level by level.
+The tree statistics are calculated from the loaded tree, the program counts the numbers directly from the three when needed. The total is the number of department nodes in the tree, the leaves are nodes that have no children, and the height is the deepest level reached in the tree. If a tree only has a root node, it has one department, one leaf, and a height of 0. If the tree is empty, it report zero for total and leaves and height is N/A.
