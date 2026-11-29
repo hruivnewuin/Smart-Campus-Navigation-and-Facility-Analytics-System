@@ -21,3 +21,6 @@ Format: Date | Name | commit contribution |
 11/08 | Caleb Djan | create facilities.txt for collision and validation testing
 11/08 | Caleb Djan | update design_document.txt with Member A summary
 11/08 | Caleb Djan | create main.cpp integrating FacilityManager, CampusGraph, and DepartmentTree
+11/29 | Faith Paredes | create tree_empty
+11/29 | Faith Paredes | create tree_missing_file
+11/29 | Faith Paredes | update test_results.txt
