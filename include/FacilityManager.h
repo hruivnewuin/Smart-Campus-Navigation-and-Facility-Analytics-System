@@ -15,6 +15,10 @@ class FacilityManager {
 public:
     FacilityManager(int hashCapacity = HashTable::DEFAULT_CAPACITY);
 
+    void searchFacilityByName(const std::string& targetName) const;
+    void searchFacilityByCategory(const std::string& targetCategory) const;
+    void printCategoryReport() const;
+
 // Load & validate facilities.txt versus the list of accepted buildings
   void loadFromFile(const std::string& filepath,
                     const std::vector<std::string>& acceptedBuildings);
