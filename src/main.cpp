@@ -171,6 +171,9 @@ int main(int argc, char* argv[]) {
         std::cout << "Invalid choice: " << choice
                   << " is out of range. Please select 1-10." << std::endl;
         break;
+       case 10:
+             facilityManager.printCategoryReport();
+         break;
     }
   }
 
