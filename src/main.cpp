@@ -65,7 +65,7 @@ static void printMenu() {
   std::cout << "7. Search department" << std::endl;
   std::cout << "8. Display department hierarchy" << std::endl;
   std::cout << "9. Run preorder traversal" << std::endl;
-  std::cout << "10. Exit" << std::endl;
+  std::cout << "0. Exit" << std::endl;
   std::cout << "Enter choice: ";
 }
 
@@ -123,7 +123,7 @@ int main(int argc, char* argv[]) {
     }
 
 // Support both 10 (README menu) and 0 (UI-7 exit option)
-    if (choice == 10 || choice == 0) {
+    if (choice == 0) {
       std::cout << "Exiting program. Goodbye!" << std::endl;
       break;
     }
