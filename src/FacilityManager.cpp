@@ -315,3 +315,42 @@ void FacilityManager::printCategoryReport() const {
                   << " (" << pct << "%)\n";
     }
 }
+void FacilityManager::printCategoryReport() const {
+    if (facilities.empty()) {
+        std::cout << "\n--- Facility Category Report ---\n";
+        std::cout << "No accepted facilities available.\n";
+        return;
+    }
+
+    std::vector<std::string> categoryLabels;
+    std::vector<int> categoryCounts;
+
+    for (size_t i = 0; i < facilities.size(); ++i) {
+        const std::string& cat = facilities[i].category;
+        int matchIndex = -1;
+
+        for (size_t j = 0; j < categoryLabels.size(); ++j) {
+            if (equalsIgnoreCase(categoryLabels[j], cat)) {
+                matchIndex = static_cast<int>(j);
+                break;
+            }
+        }
+
+        if (matchIndex == -1) {
+            categoryLabels.push_back(cat);
+            categoryCounts.push_back(1);
+        } else {
+            categoryCounts[matchIndex]++;
+        }
+    }
+
+    double total = static_cast<double>(facilities.size());
+    std::cout << "\n--- Facility Category Report ---\n";
+    std::cout << std::fixed << std::setprecision(1);
+
+    for (size_t i = 0; i < categoryLabels.size(); ++i) {
+        double pct = (static_cast<double>(categoryCounts[i]) / total) * 100.0;
+        std::cout << categoryLabels[i] << ": " << categoryCounts[i]
+                  << " (" << pct << "%)\n";
+    }
+}
