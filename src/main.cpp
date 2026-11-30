@@ -14,6 +14,7 @@ Loads campus data files in the required order and runs the interactive menu loop
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <iomanip>
 #include <vector>
 
 // Collects the names of all accepted buildings from CampusGraph
@@ -135,8 +136,22 @@ int main(int argc, char* argv[]) {
       case 2:
         facilityManager.promptAndSearchById();
         break;
-      case 3:
-      case 4:
+      case 3: {
+            std::cin.ignore(10000, '\n');
+            std::string nameQuery;
+            std::cout << "Enter facility name: ";
+            std::getline(std::cin, nameQuery);
+            facilityManager.searchFacilityByName(nameQuery);
+            break;
+        }
+        case 4: {
+            std::cin.ignore(10000, '\n');
+            std::string categoryQuery;
+            std::cout << "Enter category: ";
+            std::getline(std::cin, categoryQuery);
+            facilityManager.searchFacilityByCategory(categoryQuery);
+            break;
+        }
       case 5:
         campusGraph.handleMenuOption(static_cast<int>(choice), false, std::cin, std::cout);
         break;
