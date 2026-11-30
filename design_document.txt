@@ -8,7 +8,7 @@ Member A (Caleb Djan):
 
 Member B (Isiah Ndazania): 
 
-
+My portion uses a CampusGraph class to represent campus buildings and the walkways connecting them. Buildings are stored in a vector, and each building has an adjacency list containing its neighbors. Each walkway is added to both buildings because travel is allowed in either direction, but it is counted only once. The program preserves the order of buildings and connections from the input files and rejects duplicate buildings, invalid connections, and unknown building references. Breadth First Search uses a queue and marks buildings as visited when they enter the queue to prevent repeated visits. It calculates reachability and distances, while parent tracking allows the program to reconstruct the shortest path between two buildings. The connectivity report uses the same graph to calculate totals, identify isolated buildings, list every building tied for the highest degree, and count connected components.
 
 Member C (Faith Paredes): 
 The Department node represents one department, it stores the name, a pointer to its parent node, a list of child pointers, and it includes the depth. 
