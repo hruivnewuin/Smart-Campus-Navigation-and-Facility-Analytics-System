@@ -7,6 +7,8 @@ Purpose: Implements facility file parsing, validation, full-list display, and cu
 #include <cctype>
 #include <fstream>
 #include <iostream>
+#include <iomanip>
+#include <vector>
 
 FacilityManager::FacilityManager(int hashCapacity)
     : idTable(hashCapacity) {}
@@ -250,4 +252,66 @@ const std::vector<Facility>& FacilityManager::getFacilities() const {
 
 const HashTable& FacilityManager::getHashTable() const {
   return idTable;
+}
+
+void FacilityManager::searchFacilityByName(const std::string& targetName) const {
+    std::string cleanedQuery = trim(targetNAme);
+    if (cleanedQuery.empty()){
+        std::cout << "Error: Facility name cannot be empty." << std::endl;
+        return;
+    }
+    bool found = false;
+    for (size_t i = 0; i < facilities.size(); ++i){
+        if (equalsIgnoreCase(facilities[i].name, cleanedQuery)){
+            if (!found) {
+                std::cout << "\n--- Matching Facilities (Name) ---\n";
+        }
+        std::cout << "ID: " << facilities[i].id << " | Name: " << facilities[i].name << " | Building: " << facilities[i].building << " | Category: " << facilities[i].category << "\n";
+        found = true;
+            
+    }
+}
+if (!found) {
+        std::cout << "No facility found in category \"" << cleanedQuery << "\".\n";
+    }
+}
+
+void FacilityManager::printCategoryReport() const {
+    if (facilities.empty()) {
+        std::cout << "\n--- Facility Category Report ---\n";
+        std::cout << "No facilities available.\n";
+        return;
+    }
+
+    std::vector<std::string> categoryLabels;
+    std::vector<int> categoryCounts;
+
+    for (size_t i = 0; i < facilities.size(); ++i) {
+        const std::string& cat = facilities[i].category;
+        int matchIndex = -1;
+
+        for (size_t j = 0; j < categoryLabels.size(); ++j) {
+            if (equalsIgnoreCase(categoryLabels[j], cat)) {
+                matchIndex = static_cast<int>(j);
+                break;
+            }
+        }
+
+        if (matchIndex == -1) {
+            categoryLabels.push_back(cat);
+            categoryCounts.push_back(1);
+        } else {
+            categoryCounts[matchIndex]++;
+        }
+    }
+
+    double total = static_cast<double>(facilities.size());
+    std::cout << "\n--- Facility Category Report ---\n";
+    std::cout << std::fixed << std::setprecision(1);
+
+    for (size_t i = 0; i < categoryLabels.size(); ++i) {
+        double pct = (static_cast<double>(categoryCounts[i]) / total) * 100.0;
+        std::cout << categoryLabels[i] << ": " << categoryCounts[i]
+                  << " (" << pct << "%)\n";
+    }
 }
