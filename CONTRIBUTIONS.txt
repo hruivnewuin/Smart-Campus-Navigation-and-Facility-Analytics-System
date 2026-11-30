@@ -24,3 +24,10 @@ Format: Date | Name | commit contribution |
 11/29 | Faith Paredes | create tree_empty
 11/29 | Faith Paredes | create tree_missing_file
 11/29 | Faith Paredes | update test_results.txt
+11/29 | Caleb Djan | Added facility name search, category search. & category report to facility manager
+11/29 | Caleb Djan | Wired facility search/report menu options and fixed "0. Exit" display in main.cpp
+11/29 | Caleb Djan | update collision test inputs & clean up design document
+
+
+Reflections:
+Caleb D: For project 2, I built the facility management module(facility.h, facilityManager.h, & facilityManager.cpp), the custom hashtable w/ a polynomial rolling hash, and case-insensitive facility name/category searches & the category report, while adding facility search/report menu. I fixed an issue where the menu showed 10. Exit instead of 0. Exit and updated our collision testing so bucket collisions were actually triggered. Having clear & measureable boundaries between our modules while testing cases together helped make the final system much more dependable.
