@@ -59,8 +59,8 @@ static void printMenu() {
   std::cout << "\n=== Milestone 1 Menu ===" << std::endl;
   std::cout << "1. View all facilities" << std::endl;
   std::cout << "2. Search facility by ID" << std::endl;
-  std::cout << "3. View campus graph" << std::endl;
-  std::cout << "4. Display graph counts and degrees" << std::endl;
+  std::cout << "3. Search Facility by Name" << std::endl;
+  std::cout << "4. Search Facility by Category" << std::endl;
   std::cout << "5. Find reachable buildings (BFS)" << std::endl;
   std::cout << "6. Add department" << std::endl;
   std::cout << "7. Search department" << std::endl;
